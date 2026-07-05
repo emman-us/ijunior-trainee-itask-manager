@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTask Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="branding">
+        <h1>iTask Manager</h1>
+      </div>
+      <button id="add-task-btn" class="add-btn">
+        + Adicionar Tarefa
+      </button>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+
+      <!-- Toggle de Tema (Dark/Light) -->
+      <div class="theme-toggle-btn">
+        <label class="theme-switch">
+          <input type="checkbox" id="theme-toggle">
+          <span class="slider">
+            <span class="icon sun">☀︎</span>
+            <span class="icon moon">☾</span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Data atual -->
+      <div class="current-date">
+        <span id="current-date-text">Sábado 4 de julho</span>
+      </div>
+
+      <!-- Lista de tarefas -->
+      <div id="task-list" class="task-list">
+        <!-- O TypeScript adiciona tarefas aqui -->
+      </div>
+    </main>
+  </div>
+
+        <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        
+        <p><i>Ordem e Progresso</i></p>
+      </div>
+    </footer>
+
+  <!-- Modal de Adicionar Tarefa -->
+  <div id="task-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Nova Tarefa</h2>
+        <button id="close-modal" class="close-btn">&times;</button>
+      </div>
+
+      <form id="modal-form">
+        <div class="form-group">
+          <label for="modal-title">Título *</label>
+          <input type="text" id="modal-title" required placeholder="Ex: Finalizar relatório">
+        </div>
+
+        <div class="form-group">
+          <label for="modal-description">Descrição</label>
+          <textarea id="modal-description" rows="4" placeholder="Detalhes da tarefa..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Prioridade</label>
+          <div class="priority-options">
+            <button type="button" data-prio="Leve" class="prio-option">Leve</button>
+            <button type="button" data-prio="Moderada" class="prio-option">Moderada</button>
+            <button type="button" data-prio="Alta" class="prio-option">Alta</button>
+            <button type="button" data-prio="Urgente" class="prio-option">Urgente</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Criar Tarefa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+
+  <script src="app.js" defer></script>
+</body>
+</html>
