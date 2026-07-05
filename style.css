@@ -1,0 +1,367 @@
+/* Light Mode (Padrão) */
+:root {
+  --bg: #faf9f6;
+  --sidebar-bg: #000435;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-secondary: #64748b;  /* Descrições */
+  --accent: #3b82f6;          /* Botões do modal e destaques */
+}
+/* Sobrescreve as variáveis acima (Dark Mode) */
+body.dark {
+  --bg: #0f172a;
+  --sidebar-bg: #000013;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* Inclui padding e border na largura total */
+}
+
+body {
+  font-family: system-ui, Poppins, sans-serif;  
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;   /* Define o espaçamento entre linhas */
+}
+
+/* Container principal (sidebar + main) */
+.app-container {
+  display: flex;      /* Sidebar e main lado a lado */
+  min-height: 100vh;  /* Garante que o container ocupe pelo menos toda a altura da tela */
+}
+
+/* Barra lateral (sidebar) */
+.sidebar {
+  width: 15%;               /* 15% da largura da tela */
+  background-color: var(--sidebar-bg);
+  color: white;
+  padding: 1rem 1.5rem;     
+  display: flex;
+  flex-direction: column;   /* Organiza os filhos da sidebar em coluna */
+  gap: 1rem;
+  position: fixed;
+  height: 100vh;
+}
+
+/* ======= SIDEBAR ======= */
+
+.branding h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.add-btn {
+  background-color: #60a5fa;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;    /* Muda o cursor para maozinha (hover) */
+  transition: 0.15s;   
+}
+.add-btn:hover {
+  background-color: #3b82f6;
+  /* transform: translateY(-1.5px); */ 
+}
+
+/* ======= BOTÃO THEME SWITCHER (DARK/LIGHT) ======= */
+
+/* Responsável por posicionar o botão na página */
+.theme-toggle-btn {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 100;
+}
+/* Responsável pelo tamanho e estrutura */
+.theme-switch {
+  position: relative;    /* Relative no pai permite que o filho (slider) seja posicionado relativo à ele */
+  display: inline-block; /* Permite definir largura e altura */
+  width: 60px;   
+  height: 32px;  
+}
+/* Esconde o checkbox nativo do navegador */
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+/* Estilo do botão  */
+.slider {
+  position: absolute;  /* Posição relativa ao pai */
+  cursor: pointer;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background-color: #e2e8f0;
+  transition: .4s;
+  border-radius: 34px;
+  border: 1px solid #cbd5e1;
+}
+/* Bolinha que se move dentro do switch */
+.slider:before {
+  position: absolute;
+  content: "";    /* Cria o elemento da bolinha, necessário para fazer o :before funcionar*/
+
+  height: 26px;
+  width: 26px;
+  left: 2px;
+  bottom: 2px;
+
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* Quando o checkbox está marcado (Dark Mode) */
+input:checked + .slider {
+  background-color: #1e293b;  /* Muda a cor do fundo do botão */
+}
+/* Move a bolinha para a direita (Dark Mode) */
+input:checked + .slider:before {
+  transform: translateX(28px);  /* Width total do botão: 60px */
+}
+/* Ícones (sol e lua) */
+.icon {
+  position: absolute;
+  font-size: 16px;
+  top: 50%;                      /* Move o topo do ícone para o meio da bolinha */
+  transform: translateY(-50%);   /* Sobe o ícone metade da própria altura */
+  transition: opacity 0.8s;      /* Transição ao mudar de opacidade */
+}
+.sun {
+  left: 8px;
+  color: #f59e0b;
+}
+.moon {
+  right: 10px;
+  color: #64748b;
+  opacity: 0.5;
+}
+input:checked + .slider .sun {
+  opacity: 0.3;
+}
+input:checked + .slider .moon {
+  opacity: 1;
+}
+
+/* ======= ÁREA À DIREITA DO SIDEBAR (MAIN) ======= */
+
+.main-content {
+  width: 85%;
+  margin-left: 15%;  /* Cria espaço para a sidebar */
+  padding: 2rem;
+}
+.current-date {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.task-list {
+  display: flex;  /* Organiza as tarefas em coluna */
+  flex-direction: column;
+  gap: 0.5rem;      /* Espaço entre cada tarefa */
+}
+/* Estilo de cada card */
+.task-card {
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 2px;
+  padding: 0.75rem;
+  transition: 0.1s; /* Efeitos de hover */
+  border: 1px solid #e2e8f0;
+  display: flex;    /* Organiza o conteúdo do card em si em coluna */
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* Ajuste da borda do card quando está no modo escuro */
+body.dark .task-card {
+  border-color: #334155;
+}
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 7px -1px rgb(0 0 0 / 0.15);
+}
+.task-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.task-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.task-priority-badge {
+  /* O badge tem margin-left: auto no JS, o que o empurra para a direita. */
+  /* align-self: flex-start garante que ele fique alinhado no topo. */
+  align-self: flex-start;   
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+}
+.task-card.Leve .task-priority-badge { 
+  background: #22c55e; 
+} .task-card.Moderada .task-priority-badge {
+  background: #eab308; 
+} .task-card.Alta .task-priority-badge {
+  background: #f97316;
+} .task-card.Urgente .task-priority-badge {
+  background: #ef4444;
+}
+
+/* Estilo do modal (janela que abre por cima) */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  background: rgba(0,0,0,0.6);  /* Escurece o fundo */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+/* Quando você clica em "Cancelar" ou no "X", o JS adiciona a classe hidden. */
+/* Sem isso, o modal continuaria aparecendo depois de fechado. */
+.modal.hidden { 
+  display: none; 
+}
+/* Caixa branca dentro do modal */
+.modal-content {
+  background: white;
+  border-radius: 2px;
+  width: 90%;
+  max-width: 480px;
+  padding: 2rem;
+}
+/* Ajuste do conteúdo do modal no modo escuro */
+body.dark .modal-content {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+/* Cabeçalho (título + botão de fechar) */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+/* Botão de fechar (X) */
+.close-btn {
+  /* Remove fundo e borda do botão */
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.form-group { 
+  margin-bottom: 1rem;  /* Separa os grupos do modal */
+}
+/* Estilo dos títulos dentro do modal */
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+/* Estilo dos inputs e textareas */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 2px;
+  font-size: 1rem;
+}
+/* Ajuste dos campos no modo escuro */
+body.dark .form-group input,
+body.dark .form-group textarea {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+/* Container dos botões de prioridade  */
+.priority-options {
+  display: flex;    /* Organiza os botões em linha com quebra */
+  gap: 0.5rem;
+  flex-wrap: wrap;  /* Permite quebra de linha */
+}
+/* Estilo de cada botão de prioridade */
+.prio-option {
+  padding: 0.6rem 1rem;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+}
+/* Estilo quando o botão de prioridade está selecionado */
+.prio-option.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+/* Container dos botões "cancelar" e "criar tarefa" */
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+/* Estilo dos botões do modal */
+.btn-secondary, .btn-primary {
+  flex: 1;  /* Cada botão ocupa espaço igual */
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+/* Botão secundário (cancelar) */
+.btn-secondary { 
+  background: #e2e8f0; 
+}
+/* Botão primário (Criar Tarefa) */
+.btn-primary { 
+  background: #3b82f6; 
+  color: white; 
+}
+
+/* ======= FOOTER ======= */
+
+.footer {
+  position: fixed;           
+  bottom: 0;                 
+  left: 0;
+  width: 100%;               
+  background-color: var(--card-bg);
+  border-top: 1px solid #e2e8f0;
+  padding: 0.5rem 2rem;
+  text-align: center;
+  z-index: 200;              
+
+}
+body.dark .footer {
+  border-top: 1px solid #334155;
+
+}
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.footer p {
+  margin: 0.2rem 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
